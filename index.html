@@ -251,6 +251,160 @@
       line-height: 1.6;
       text-align: center;
     }
+    footer a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* 페이지 안내 링크 */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -4px 0 18px;
+    }
+    .jump-nav a {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      text-decoration: none;
+    }
+    .jump-nav a:active { background: var(--accent-soft); color: var(--accent); }
+
+    /* 정보성 콘텐츠 섹션 */
+    .content {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow);
+      margin-top: 22px;
+      scroll-margin-top: 12px;
+    }
+    .content-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .content-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .content-sub { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+    .content h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 20px 0 8px;
+    }
+    .content h3:first-of-type { margin-top: 14px; }
+    .content p, .content li {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .content p { margin: 0 0 10px; }
+    .content ul, .content ol { margin: 0 0 12px; padding-left: 20px; }
+    .content li { margin-bottom: 6px; }
+    .content li::marker { color: var(--accent); }
+    .content strong { font-weight: 800; }
+    .content a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface-soft);
+      border-radius: 5px;
+      padding: 1px 5px;
+      word-break: break-all;
+    }
+    .content .note { font-size: 12.5px; color: var(--ink-muted); }
+    .updated { font-size: 12px; color: var(--ink-muted); margin: -4px 0 12px; }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+    .content table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .content th, .content td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 8px 8px 0;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .content thead th {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .routine { list-style: none; padding-left: 0; }
+    .routine li { display: flex; gap: 10px; margin-bottom: 8px; }
+    .routine .time {
+      flex: 0 0 64px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 7px;
+      height: 21px;
+      line-height: 21px;
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    .tip {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .tip strong { color: var(--accent); }
+    .tip em { font-style: normal; font-weight: 700; }
+
+    details.faq {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      list-style: none;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "＋";
+      flex: 0 0 auto;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    details.faq[open] summary::after { content: "－"; }
+    details.faq .faq-body {
+      padding: 10px 14px 13px;
+      margin-top: -2px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+    details.faq .faq-body strong { color: var(--ink); font-weight: 800; }
+    details.faq .faq-body p { margin: 0 0 8px; }
+    details.faq .faq-body p:last-child { margin-bottom: 0; }
   </style>
   <!-- 여기에 구글 애드센스 <script async src="https://pagead2.googlesyndication.com/..."></script> 를 넣으세요 -->
 </head>
@@ -291,7 +445,14 @@
       </div>
     </section>
 
-    <div class="section-head">
+    <nav class="jump-nav" aria-label="페이지 안내">
+      <a href="#board">출석판</a>
+      <a href="#guide">실전 활용 가이드</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#privacy">운영·개인정보처리방침</a>
+    </nav>
+
+    <div class="section-head" id="board">
       <h2 class="section-title">📅 매일 출석체크 · 퀴즈 · 댓글</h2>
       <span class="section-sub">웹 로그인 후 클릭</span>
     </div>
@@ -303,6 +464,140 @@
     </div>
     <div class="grid" id="surveyGrid"></div>
 
+    <!-- 정보성 콘텐츠: 웹 앱테크 실전 활용 가이드 -->
+    <section class="content" id="guide">
+      <div class="content-head">
+        <h2 class="content-title">📖 웹 앱테크 실전 활용 가이드</h2>
+        <span class="content-sub">하루 10분</span>
+      </div>
+      <p>이 출석판은 <strong>앱을 설치하지 않고 웹 브라우저에서만 참여할 수 있는 사이트 20곳</strong>을 한 장에 모은 목록입니다. 출석체크 17곳과 현금 환급 설문 3곳으로 나뉘어 있고, 전부 무료로 참여할 수 있지만 <strong>보상이 쌓이는 방식과 쓸 수 있는 곳은 사이트마다 다릅니다.</strong> 아래 내용은 그 차이를 먼저 파악하고, 매일 도는 순서를 정하는 데 필요한 기준입니다.</p>
+
+      <h3>1. 출석형과 현금 환급 설문형, 무엇이 다른가</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구분</th><th>보상 형태</th><th>1곳당 소요</th><th>확인할 점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>출석형<br />(스탬프·룰렛)</td><td>자사몰 적립금·쿠폰</td><td>10~30초</td><td>그 몰에서만 사용. 최소 구매액·소멸 기한</td></tr>
+            <tr><td>현금 환급<br />설문형</td><td>계좌 입금·포인트 환급</td><td>5~15분</td><td>대상자 조건에 맞아야 배정. 최소 환급액</td></tr>
+            <tr><td>댓글·경품형</td><td>추첨·마일리지</td><td>1분 내외</td><td>당첨 확률에 기대는 방식이라 기대 수익은 낮음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>추천 조합은 “매일 5분 루틴 + 주 2회 집중”입니다.</strong> 출석형은 매일 같은 시간에 몰아서 처리해 습관으로 만들고(하루 놓쳐도 손실이 작습니다), 설문형은 시간이 넉넉한 날 2~3건씩 몰아서 합니다. 출석형만 돌면 적립금이 쌓여도 쓸 곳이 없어 방치되기 쉽고, 설문형만 하면 배정되는 설문이 없는 날에는 수입이 끊깁니다. 두 갈래를 같이 두는 이유입니다.</p>
+
+      <h3>2. 가입 전에 꼭 확인할 5가지</h3>
+      <ol>
+        <li><strong>본인인증이 필요한지</strong> — 참여는 로그인만으로 되지만 적립금은 휴대폰 본인인증을 마친 정회원에게만 주는 곳이 있습니다. 이벤트 안내의 ‘지급 대상’을 먼저 보세요.</li>
+        <li><strong>포인트 소멸 기한</strong> — 당월 말일에 일괄 소멸하는 곳, 조건을 채운 다음 달 1일에 지급하는 곳, 연 단위로 정리하는 곳이 섞여 있습니다. ‘들어오는 시점’과 ‘없어지는 시점’을 같이 적어 두면 헷갈리지 않습니다.</li>
+        <li><strong>최소 사용 금액</strong> — 적립금·쿠폰에 최소 구매 금액 조건이 붙는 경우가 많습니다. 모아도 그 금액을 못 채우면 쓸 수 없으니, 구매할 일이 있는 몰 위주로 도는 편이 효율적입니다.</li>
+        <li><strong>지급 방식 세 가지를 구분</strong> — ① 자사몰 적립금(그 몰에서만 사용) ② 쿠폰(최소 구매액 조건) ③ 계좌 입금(현금). 서로 바꿀 수 없으므로, 현금이 목표라면 ③만 골라야 합니다.</li>
+        <li><strong>1인 1계정 원칙</strong> — 모바일·PC 중복 참여를 막는 곳, 부계정 참여 시 적립금을 회수하는 곳이 있습니다. 계정을 늘리는 것보다 사이트 수를 넓히는 쪽이 안전합니다.</li>
+      </ol>
+
+      <h3>3. 하루 10분 루틴 예시</h3>
+      <ul class="routine">
+        <li><span class="time">아침 3분</span><span>클릭 한 번으로 끝나는 스탬프부터 (칠성몰처럼 주말에 적립이 늘어나는 곳은 주말에 몰아서 확인)</span></li>
+        <li><span class="time">점심 3분</span><span>매일 적립되는 쇼핑지원금형 (이마트 e머니, 동원몰·아르르 등)</span></li>
+        <li><span class="time">저녁 4분</span><span>댓글 출석형 2곳 + 설문 사이트에 새로 배정된 조사 확인 (설문은 배정된 것만 보입니다)</span></li>
+        <li><span class="time">월말</span><span>각 사이트 마이페이지에서 소멸 예정 포인트 확인, 개근·누적 보상 수령</span></li>
+      </ul>
+
+      <div class="tip"><strong>이 페이지를 기록 장부로 쓰는 방법</strong> — 각 카드의 <em>출첵 도장</em> 버튼을 누르면 그 사이트를 오늘 완료한 것으로 표시되고, 위쪽 요약(오늘 완료·오늘 출첵 예상·누적 기록)이 바로 갱신됩니다. 기록은 이 브라우저에만 남으며, 기기를 바꾸거나 브라우저 기록을 지우면 초기화됩니다. <em>이 버튼은 본인 기록용이고, 사이트에 실제 출석이 자동으로 찍히지는 않습니다.</em> 실제 참여는 ‘열기’로 사이트에 들어가 직접 눌러야 합니다.</div>
+
+      <p class="note">※ 위쪽의 ‘오늘 출첵 예상’은 각 카드에 적힌 1일 환산 금액을 더한 참고값입니다. 적립금과 현금은 서로 바꿀 수 없고, 실제 지급액·조건은 각 사이트 정책에 따라 달라질 수 있습니다.</p>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="content" id="faq">
+      <div class="content-head">
+        <h2 class="content-title">❓ 자주 묻는 질문</h2>
+        <span class="content-sub">6문항</span>
+      </div>
+
+      <details class="faq" open>
+        <summary>앱 전용 사이트는 왜 뺐나요?</summary>
+        <div class="faq-body">
+          <p>이 출석판은 <strong>PC·모바일 웹 브라우저에서 로그인만 하면 참여 버튼이 실제로 열리는 곳</strong>만 담았습니다. 예스24·교보문고·11번가·롯데온·네이버페이·이니스프리·홈플러스·신세계포인트·공영쇼핑은 앱 설치 후에만 출석체크가 되거나 웹에서는 이벤트 페이지가 열리지 않아 뺐습니다. 앱을 깔지 않고 웹으로만 도는 것이 이 페이지의 목적이기 때문입니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>포인트를 현금으로 받으려면 어떻게 해야 하나요?</summary>
+        <div class="faq-body">
+          <p>쇼핑몰 출석체크로 받는 적립금은 대부분 <strong>그 몰에서만 쓰는 포인트라 현금으로 출금되지 않습니다.</strong> 현금이 목적이라면 ‘💵 현금 환급 웹 설문’ 섹션을 보세요. 한국리서치 마스터샘플은 등록 계좌로 입금되고, 엠브레인 패널파워는 1만 원 이상부터 계좌이체, 패널나우는 2,000P부터 계좌 현금이나 네이버페이로 바꿀 수 있습니다(각 카드에 적힌 기준). 설문형은 대상자 조건에 맞아야 배정되므로, 가입 후 프로필(연령·직업·거주지 등)을 꼼꼼히 채워 두면 배정률이 올라갑니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>포인트 유효기간은 어떻게 관리하나요?</summary>
+        <div class="faq-body">
+          <p>정리되는 시점이 사이트마다 다릅니다. 동원몰·아르르의 쇼핑지원금은 <strong>당월 말일에 소멸</strong>하고, 더페이스샵·크린랩몰은 조건을 채우면 <strong>다음 달 1일 일괄 지급</strong>됩니다. 알라딘 전자책 적립금이나 컴퓨존 쿠폰처럼 1만 원 이상 구매 시에만 쓸 수 있는 곳도 있습니다. 월말에 각 사이트 마이페이지에서 소멸 예정 포인트를 확인하고, 소멸이 임박하면 최소 구매 금액에 맞춰 쓰는 것이 손해를 줄이는 방법입니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>본인인증이나 회원가입이 꼭 필요한가요?</summary>
+        <div class="faq-body">
+          <p>참여 자체는 사이트 로그인만으로 되는 곳이 많지만, <strong>지급 대상은 본인인증을 마친 정회원</strong>인 경우가 있습니다. 이 목록에서는 VT코스메틱·크린랩몰이 본인인증 회원에게만 적립금을 준다고 안내하고 있습니다. 참여만 하고 지급은 안 되는 상황을 피하려면 가입 전에 이벤트 안내의 지급 조건을 확인하세요. 인증은 사이트마다 따로 해야 하므로, 자주 돌 사이트 몇 곳만 인증하는 편이 번거롭지 않습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>하루 출석을 놓치면 어떻게 되나요?</summary>
+        <div class="faq-body">
+          <p>대부분 <strong>연속 출석</strong>을 기준으로 해서 하루만 놓쳐도 연속 일수가 끊깁니다. 다만 한 달 누적 일수로 보는 곳, 주 단위로 보는 곳도 있으니 카드의 배지(예: ‘10일 1,000P’, ‘주 7일 2,500원 쿠폰’)를 보면 기준이 보입니다. 연속이 끊겼다면 다음 달 개근을 노리는 편이 낫습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>링크가 안 열리거나 이벤트가 끝났을 때는요?</summary>
+        <div class="faq-body">
+          <p>이벤트는 기간이 정해져 있어 끝나면 페이지가 닫히거나 주소가 바뀝니다. 링크가 열리지 않으면 해당 사이트 메인에서 ‘출석체크’ 메뉴를 찾아보세요. 계속 문제가 있으면 아래 운영 정보의 저장소 이슈로 알려주시면 확인 후 정리합니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 운영 정보 및 개인정보처리방침 -->
+    <section class="content" id="privacy">
+      <div class="content-head">
+        <h2 class="content-title">ℹ️ 운영 정보 및 개인정보처리방침</h2>
+      </div>
+      <p class="updated">시행일 2026년 12월 14일</p>
+
+      <h3>1. 운영 정보</h3>
+      <ul>
+        <li>이 페이지는 앱테크 사이트를 운영하는 회사가 아니라, <strong>개인이 웹에서 참여 가능한 출석체크·설문 참여처를 정리해 제공하는 정보 페이지</strong>입니다. 각 사이트와 제휴·대리 관계가 없습니다.</li>
+        <li>링크는 각 사이트의 공식 이벤트 페이지로 연결되며, 보상 지급과 이용 조건은 해당 사이트의 약관과 정책을 따릅니다.</li>
+        <li>페이지의 구성과 안내 글은 운영자가 작성했고, 각 사이트의 이름과 상표는 해당 소유자의 것입니다.</li>
+        <li>운영자: <a href="https://github.com/plzballpen" target="_blank" rel="noopener">@plzballpen</a></li>
+      </ul>
+
+      <h3>2. 수집하는 개인정보</h3>
+      <p>이 페이지에는 <strong>회원가입·로그인·입력 폼이 없고, 별도 서버도 운영하지 않습니다.</strong> 이름·전화번호·주소·계좌번호 같은 개인정보를 수집하거나 보관하지 않으며, 어떤 정보도 외부로 전송하지 않습니다.</p>
+      <ul>
+        <li>출석 체크 표시는 방문자의 브라우저 저장소(localStorage)에만 저장됩니다. 저장되는 값은 <code>apptech_(사이트ID)_(날짜)</code> 완료 표시와 <code>apptech_total_checks</code> 누적 횟수 두 종류뿐입니다.</li>
+        <li>이 기록은 브라우저 설정에서 사이트 데이터를 지우면 함께 삭제되고, 다른 기기와 공유되지 않습니다.</li>
+        <li>각 사이트에서 직접 회원가입·본인인증을 하실 때 입력한 정보는 해당 사이트가 수집하며, 그 사이트의 개인정보처리방침이 적용됩니다.</li>
+      </ul>
+
+      <h3>3. 쿠키 및 맞춤형 광고 (Google AdSense)</h3>
+      <p>이 페이지에는 Google AdSense 광고가 게재될 수 있으며, 관련 표준 고지는 다음과 같습니다.</p>
+      <ul>
+        <li>이 웹사이트의 제3자 공급업체(Google 포함)는 쿠키를 사용해 이용자가 이 사이트 또는 인터넷의 다른 사이트를 이전에 방문한 기록을 바탕으로 광고를 게재합니다.</li>
+        <li>Google이 광고 쿠키를 사용하면 Google과 그 파트너가 이 사이트 및/또는 인터넷의 다른 사이트 방문 기록을 바탕으로 이용자에게 광고를 게재할 수 있습니다.</li>
+        <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 사용 중지할 수 있고, <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 중지할 수도 있습니다.</li>
+        <li>쿠키를 차단하거나 삭제해도 이 페이지의 출석판 기능은 그대로 동작합니다. 다만 광고가 관심사와 무관하게 표시될 수 있습니다.</li>
+      </ul>
+
+      <h3>4. 문의</h3>
+      <p>페이지 내용 오류, 깨진 링크, 게재 중지 요청 등은 저장소 이슈로 남겨 주세요.<br />
+        <a href="https://github.com/plzballpen/web-apptech-board/issues" target="_blank" rel="noopener">github.com/plzballpen/web-apptech-board/issues</a>
+      </p>
+      <p class="note">※ 게재되는 광고의 내용, 광고주와의 거래·배송·환불은 광고주와 이용자 사이의 일이며, 이 페이지는 이에 관여하지 않습니다.</p>
+    </section>
+
     <!-- [하단 광고 자리] 애드센스 또는 카카오 애드핏 <ins> 코드를 아래 div 안에 넣으세요 -->
     <div class="ad-slot bottom" id="ad-bottom">
       하단 광고 배너 자리 (Google AdSense / 카카오 애드핏 코드 삽입)
@@ -310,7 +605,8 @@
 
     <footer>
       본 페이지의 체크 기록은 방문자의 브라우저(localStorage)에만 저장됩니다.<br />
-      각 이벤트의 보상·종료 여부는 해당 사이트 정책에 따라 달라질 수 있습니다.
+      각 이벤트의 보상·종료 여부는 해당 사이트 정책에 따라 달라질 수 있습니다.<br />
+      <a href="#guide">실전 활용 가이드</a> · <a href="#faq">자주 묻는 질문</a> · <a href="#privacy">운영 정보 및 개인정보처리방침</a>
     </footer>
   </div>
 
